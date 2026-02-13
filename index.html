@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Malu, Be My Valentine ❤️</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    width: 92%;
+    max-width: 420px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    position: relative;
+  }
+
+  h1 { color: #ff4d6d; margin-bottom: 10px; }
+
+  p { color: #555; margin-bottom: 25px; line-height: 1.4; }
+
+  .buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    position: relative;
+  }
+
+  button {
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  #yesBtn {
+    background: #ff4d6d;
+    color: white;
+  }
+
+  #yesBtn:hover { transform: scale(1.1); }
+
+  #noBtn {
+    background: #ddd;
+    position: relative;
+  }
+
+  .hidden { display: none; }
+
+  .hearts {
+    position: fixed;
+    top: -10px;
+    color: #ff4d6d;
+    font-size: 20px;
+    animation: fall linear forwards;
+  }
+
+  @keyframes fall {
+    to {
+      transform: translateY(110vh);
+      opacity: 0;
+    }
+  }
+
+  .small { font-size: 14px; color: #888; margin-top: 15px; }
+</style>
+</head>
+<body>
+
+<div class="card" id="mainCard">
+  <h1>Hey Malu ❤️</h1>
+  <p>
+    Life has been more fun, crazy, and beautiful since you came into it.
+    <br><br>
+    So here is an important question from Shiva...
+    <br><br>
+    <b>Will you be my Valentine? 💖</b>
+  </p>
+
+  <div class="buttons" id="buttonArea">
+    <button id="yesBtn">Yes, obviously 😄</button>
+    <button id="noBtn">Let me try No 🙈</button>
+  </div>
+
+  <div class="small">*Warning: No button refuses rejection 😜</div>
+</div>
+
+<div class="card hidden" id="successCard">
+  <h1>She said YES! ❤️</h1>
+  <p>
+    Best decision ever! 😍<br><br>
+    Malu, you just made Shiva the happiest person right now.
+    <br><br>
+    Now get ready for our Valentine date full of food, laughter, and lots of love! 💕
+  </p>
+</div>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const mainCard = document.getElementById("mainCard");
+const successCard = document.getElementById("successCard");
+const buttonArea = document.getElementById("buttonArea");
+
+// Function to move No button randomly
+function moveNoButton() {
+  const areaRect = buttonArea.getBoundingClientRect();
+
+  const maxX = areaRect.width / 2;
+  const maxY = 80;
+
+  const x = (Math.random() - 0.5) * maxX * 2;
+  const y = (Math.random() - 0.5) * maxY * 2;
+
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+// Move when mouse comes close
+noBtn.addEventListener("mouseover", moveNoButton);
+
+// Also move when trying to click
+noBtn.addEventListener("click", (e) => {
+  e.preventDefault();
+  moveNoButton();
+});
+
+// Yes clicked
+yesBtn.addEventListener("click", () => {
+  mainCard.classList.add("hidden");
+  successCard.classList.remove("hidden");
+  startHearts();
+});
+
+// Falling hearts effect
+function startHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("hearts");
+    heart.innerText = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
